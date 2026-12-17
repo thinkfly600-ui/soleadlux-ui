@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>思立德照明独立站 · UI 视觉效果预览</title>
+<style>
+  :root{
+    --navy:#0B2545; --navy2:#1A2230; --navy3:#122f57;
+    --accent:#F5A623; --accent-d:#d98f0f; --accent-soft:#fff5e6;
+    --bg:#FFFFFF; --bg2:#F5F7FA; --line:#E3E8EF;
+    --text:#1A2230; --muted:#6B7A8D; --muted-l:#97a4b4;
+    --radius:14px; --shadow:0 18px 50px rgba(11,37,69,.12);
+    --font:'Inter','Manrope','Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--font);color:var(--text);background:#eceff4;-webkit-font-smoothing:antialiased;line-height:1.6}
+
+  /* ===== Board chrome ===== */
+  .board-top{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .board-top-in{max-width:1280px;margin:auto;padding:14px 26px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  .board-brand{display:flex;align-items:center;gap:12px}
+  .board-brand .mark{width:34px;height:34px;border-radius:9px;background:var(--navy);color:var(--accent);display:grid;place-items:center;font-weight:800;font-size:17px;letter-spacing:-1px}
+  .board-brand h1{font-size:15px;font-weight:750;letter-spacing:.2px}
+  .board-brand p{font-size:11.5px;color:var(--muted)}
+  .board-jump{display:flex;gap:4px;flex-wrap:wrap}
+  .board-jump a{font-size:11.5px;color:var(--muted);text-decoration:none;padding:6px 10px;border-radius:7px;transition:.2s}
+  .board-jump a:hover{background:var(--bg2);color:var(--navy)}
+
+  .board-hero{max-width:1280px;margin:0 auto;padding:52px 26px 30px}
+  .board-hero .kicker{display:inline-block;font-size:11px;font-weight:700;letter-spacing:2px;color:var(--accent-d);background:var(--accent-soft);padding:6px 12px;border-radius:20px;margin-bottom:18px}
+  .board-hero h2{font-size:38px;line-height:1.25;letter-spacing:-1px;color:var(--navy);font-weight:800}
+  .board-hero h2 span{color:var(--accent)}
+  .board-hero p{max-width:760px;color:var(--muted);margin-top:14px;font-size:14.5px}
+  .board-meta{display:flex;gap:26px;margin-top:24px;flex-wrap:wrap}
+  .board-meta div{font-size:12px;color:var(--muted)}
+  .board-meta b{display:block;font-size:19px;color:var(--navy);font-weight:800}
+  .board-meta span{color:var(--muted-l);font-size:11px}
+
+  /* ===== Section frame ===== */
+  .sec{max-width:1280px;margin:0 auto;padding:26px}
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin:26px 0 16px}
+  .sec-head .no{font-size:12px;font-weight:800;color:var(--accent);letter-spacing:1px}
+  .sec-head h3{font-size:22px;color:var(--navy);font-weight:800;letter-spacing:-.4px}
+  .sec-head p{font-size:12.5px;color:var(--muted);margin-left:auto;text-align:right}
+
+  .frame{border-radius:16px;overflow:hidden;box-shadow:var(--shadow);border:1px solid #dfe5ec;background:#fff}
+  .chrome{height:38px;background:#f7f9fc;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 14px;gap:14px}
+  .dots{display:flex;gap:6px}
+  .dots i{width:10px;height:10px;border-radius:50%;display:block}
+  .dots i:nth-child(1){background:#ff605c}.dots i:nth-child(2){background:#ffbd44}.dots i:nth-child(3){background:#00ca4e}
+  .url{flex:1;max-width:420px;margin:auto;background:#fff;border:1px solid #e6ebf1;border-radius:6px;font-size:10.5px;color:#8b97a6;text-align:center;padding:3px 0;font-family:var(--font)}
+  .langtag{font-size:10px;color:#9aa6b5;font-weight:600}
+  .frame-note{padding:10px 4px 2px;font-size:11.5px;color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .frame-note .pill{background:#eef3f9;color:var(--navy);border-radius:20px;padding:2px 10px;font-weight:600}
+
+  /* ===== Site primitives ===== */
+  .site{font-family:var(--font);color:var(--text)}
+  .nav{height:64px;display:flex;align-items:center;padding:0 40px;gap:34px;background:var(--navy)}
+  .logo{display:flex;align-items:center;gap:9px;color:#fff}
+  .logo .sun{width:22px;height:22px;position:relative;flex:none}
+  .logo .sun::before{content:"";position:absolute;inset:5px;border:2px solid var(--accent);border-radius:50%}
+  .logo .sun::after{content:"";position:absolute;inset:0;background:repeating-conic-gradient(var(--accent) 0deg 8deg,transparent 8deg 45deg);border-radius:50%;-webkit-mask:radial-gradient(transparent 58%,#000 60%)}
+  .logo b{font-size:16px;font-weight:800;letter-spacing:1.5px}
+  .logo small{font-size:9px;color:#9fb3cb;letter-spacing:3px;margin-left:2px}
+  .navlinks{display:flex;gap:23px;margin-left:auto;align-items:center}
+  .navlinks a{color:#c7d4e4;text-decoration:none;font-size:12px;font-weight:600;white-space:nowrap}
+  .navlinks a.on{color:#fff;position:relative}
+  .navlinks a.on::after{content:"";position:absolute;left:0;right:0;bottom:-21px;height:3px;background:var(--accent)}
+  .langsw{display:flex;border:1px solid #3a5170;border-radius:6px;overflow:hidden;font-size:10px}
+  .langsw span{padding:3px 7px;color:#9fb3cb}.langsw span.on{background:var(--accent);color:#1a2230;font-weight:700}
+  .btn{border:0;border-radius:8px;padding:11px 20px;font-size:12px;font-weight:700;cursor:pointer;font-family:var(--font);display:inline-flex;align-items:center;gap:8px}
+  .btn-a{background:var(--accent);color:#1a2230}
+  .btn-ghost{background:transparent;color:#fff;border:1px solid #46618a}
+  .btn-outline{background:transparent;color:var(--navy);border:1px solid var(--navy)}
+
+  .hero{min-height:430px;background:linear-gradient(120deg,var(--navy) 0%,#0e2c52 55%,#153a68 100%);position:relative;overflow:hidden;display:flex;align-items:center;padding:56px 56px;color:#fff}
+  .hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:46px 46px}
+  .hero::after{content:"";position:absolute;width:460px;height:460px;border-radius:50%;right:70px;top:20px;background:radial-gradient(circle,rgba(245,166,35,.22),transparent 68%)}
+  .hero-in{position:relative;z-index:2;max-width:560px}
+  .eyebrow{font-size:10.5px;letter-spacing:3px;color:var(--accent);font-weight:700;text-transform:uppercase}
+  .hero h1{font-size:44px;line-height:1.18;letter-spacing:-1.5px;margin:16px 0;font-weight:800}
+  .hero h1 em{color:var(--accent);font-style:normal}
+  .hero .lead{font-size:14px;color:#c2d1e3;max-width:470px;margin-bottom:26px}
+  .hero-cta{display:flex;gap:12px}
+  .hero-art{position:absolute;right:34px;bottom:6px;z-index:2;width:430px;filter:drop-shadow(0 24px 28px rgba(0,0,0,.45))}
+  .hero-art img{width:100%}
+  .hero-cap{position:absolute;right:40px;top:40px;z-index:3;text-align:right;font-size:9px;color:#8fa7c2;letter-spacing:1px}
+
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-bottom:1px solid var(--line)}
+  .stat{padding:26px 20px;text-align:center;border-right:1px solid var(--line)}
+  .stat:last-child{border:0}
+  .stat b{font-size:30px;font-weight:800;color:var(--navy);letter-spacing:-1px}
+  .stat b i{color:var(--accent);font-style:normal;font-size:16px;margin-left:2px}
+  .stat p{font-size:11.5px;color:var(--muted);margin-top:2px}
+
+  .block{padding:52px 56px}
+  .block.gray{background:var(--bg2)}
+  .block.dark{background:var(--navy2);color:#fff}
+  .bhead{display:flex;align-items:end;justify-content:space-between;margin-bottom:30px;gap:20px}
+  .bhead .k{font-size:10px;letter-spacing:2.5px;color:var(--accent-d);font-weight:800;text-transform:uppercase}
+  .bhead h4{font-size:27px;color:var(--navy);font-weight:800;letter-spacing:-.8px;margin-top:6px}
+  .block.dark .bhead h4{color:#fff}
+  .bhead .more{font-size:11px;color:var(--muted);font-weight:600}
+  .bhead .more b{color:var(--accent)}
+
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .pcard{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:.25s}
+  .pcard:hover{transform:translateY(-5px);box-shadow:0 16px 34px rgba(11,37,69,.13)}
+  .pcard .pic{height:170px;background:linear-gradient(160deg,#f4f6f9,#e9edf2);display:grid;place-items:center;position:relative;overflow:hidden}
+  .pcard .pic img{max-width:88%;max-height:82%;object-fit:contain}
+  .pcard .tag{position:absolute;top:12px;left:12px;background:rgba(11,37,69,.85);color:#fff;font-size:9px;padding:3px 9px;border-radius:20px;letter-spacing:.5px}
+  .pcard .body{padding:16px 18px 20px}
+  .pcard .body .model{font-size:10px;color:var(--accent-d);font-weight:800;letter-spacing:1px}
+  .pcard .body h5{font-size:15px;margin:5px 0 8px;color:var(--navy);font-weight:750}
+  .pcard .body p{font-size:11px;color:var(--muted);line-height:1.6;min-height:34px}
+  .pcard .body .lnk{font-size:11px;color:var(--navy);font-weight:700;margin-top:12px;display:inline-flex;gap:6px;align-items:center}
+  .pcard .body .lnk span{color:var(--accent)}
+
+  .solgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .sol{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:24px 20px}
+  .sol .ico{width:40px;height:40px;border-radius:10px;background:rgba(245,166,35,.14);display:grid;place-items:center;margin-bottom:16px}
+  .sol .ico svg{width:22px;height:22px;stroke:var(--accent);fill:none;stroke-width:1.7}
+  .sol h6{font-size:14px;font-weight:750;margin-bottom:8px}
+  .sol p{font-size:11px;color:#9db0c6;line-height:1.6}
+
+  .factory{position:relative;min-height:300px;display:flex;align-items:center;padding:50px 56px;color:#fff;background-size:cover;background-position:center}
+  .factory::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(9,28,52,.94) 0%,rgba(9,28,52,.7) 48%,rgba(9,28,52,.15) 100%)}
+  .factory-in{position:relative;z-index:2;max-width:520px}
+  .factory h4{font-size:30px;font-weight:800;letter-spacing:-.8px;margin:10px 0}
+  .factory p{font-size:13px;color:#cbd8e6;margin-bottom:22px}
+
+  .newsgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .news{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .news .np{height:110px;background:linear-gradient(135deg,#dfe7f0,#c9d6e4)}
+  .news:nth-child(2) .np{background:linear-gradient(135deg,#e7e1d3,#d6c8a9)}
+  .news:nth-child(3) .np{background:linear-gradient(135deg,#d9e6e2,#b9d2c9)}
+  .news .nb{padding:15px 17px 18px}
+  .news .dt{font-size:9.5px;color:var(--accent-d);font-weight:700;letter-spacing:.5px}
+  .news h6{font-size:13px;margin:7px 0;color:var(--navy);font-weight:700;line-height:1.5}
+
+  .inq{display:grid;grid-template-columns:1fr 1.2fr;gap:44px;align-items:center}
+  .inq h4{font-size:28px;color:var(--navy);font-weight:800;letter-spacing:-.7px;margin:8px 0}
+  .inq p{font-size:12px;color:var(--muted);margin-bottom:14px}
+  .form{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .form .full{grid-column:1/-1}
+  .field label{display:block;font-size:10px;color:var(--muted);margin-bottom:5px;font-weight:600}
+  .field input,.field textarea,.field select{width:100%;border:1px solid var(--line);border-radius:7px;padding:9px 11px;font-size:11px;font-family:var(--font);color:var(--text);background:#fbfcfd}
+  .field textarea{height:62px;resize:none}
+  .form .btn{justify-content:center;background:var(--navy);color:#fff;width:100%}
+
+  .foot{background:var(--navy);color:#b9c8d9;padding:40px 56px 26px;font-size:11px}
+  .foot-top{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:36px;padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,.1)}
+  .foot-top h6{color:#fff;font-size:12px;margin-bottom:14px;font-weight:750}
+  .foot-top p,.foot-top a{display:block;color:#93a6bd;font-size:11px;text-decoration:none;margin-bottom:7px;line-height:1.7}
+  .foot-bot{padding-top:18px;display:flex;justify-content:space-between;color:#71869f;font-size:10px}
+
+  /* ===== Design system board ===== */
+  .ds{background:#fff;padding:34px 40px}
+  .ds-row{display:grid;grid-template-columns:110px 1fr;gap:20px;align-items:start;margin-bottom:24px}
+  .ds-row:last-child{margin:0}
+  .ds-lab{font-size:11px;font-weight:800;color:var(--navy);letter-spacing:.5px;padding-top:4px}
+  .swatches{display:flex;gap:12px;flex-wrap:wrap}
+  .sw{border-radius:10px;overflow:hidden;border:1px solid var(--line);width:132px}
+  .sw .c{height:56px}
+  .sw .t{padding:7px 9px;font-size:9.5px;color:var(--muted);line-height:1.4}
+  .sw .t b{display:block;color:var(--navy);font-size:10px}
+  .ds-type{display:flex;gap:34px;flex-wrap:wrap;align-items:center}
+  .ds-type .t1{font-size:34px;font-weight:800;color:var(--navy);letter-spacing:-1px}
+  .ds-type .t2{font-size:22px;font-weight:750;color:var(--navy)}
+  .ds-type .t3{font-size:13px;color:var(--muted)}
+  .ds-btns{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+  .ds-icons{display:flex;gap:16px}
+  .ds-icons svg{width:26px;height:26px;stroke:var(--navy);fill:none;stroke-width:1.6}
+
+  /* ===== FAQ ===== */
+  .faqgrid{display:grid;grid-template-columns:1fr;gap:10px;max-width:860px;margin:0 auto}
+  details.faq{background:#fff;border:1px solid var(--line);border-radius:10px;padding:0 18px;transition:.2s}
+  details.faq[open]{border-color:var(--accent);box-shadow:0 6px 18px rgba(245,166,35,.1)}
+  details.faq summary{list-style:none;cursor:pointer;padding:15px 26px 15px 0;font-size:12.5px;font-weight:700;color:var(--navy);position:relative;line-height:1.5}
+  details.faq summary::-webkit-details-marker{display:none}
+  details.faq summary::after{content:"+";position:absolute;right:2px;top:12px;font-size:17px;color:var(--accent);font-weight:800;line-height:1}
+  details.faq[open] summary::after{content:"−"}
+  details.faq p{font-size:11px;color:var(--muted);padding:0 20px 16px 0;line-height:1.75}
+  details.faq .qno{color:var(--accent-d);font-size:10px;font-weight:800;margin-right:8px}
+
+  /* ===== Product list / detail / inner ===== */
+  .crumb{font-size:10px;color:var(--muted);padding:16px 40px;background:#fff;border-bottom:1px solid var(--line)}
+  .crumb b{color:var(--navy)}
+  .plist{display:grid;grid-template-columns:210px 1fr;gap:28px;padding:32px 40px 50px;background:#fff}
+  .filter h6{font-size:12px;color:var(--navy);margin-bottom:12px;font-weight:800}
+  .filter .cat{font-size:11px;padding:9px 12px;border-radius:7px;margin-bottom:4px;color:var(--muted);cursor:pointer}
+  .filter .cat.on{background:var(--accent-soft);color:var(--accent-d);font-weight:700}
+  .filter .cat.sub{padding-left:24px;color:#93a0b0;font-size:10.5px}
+  .filter .cat.sub.on{color:var(--accent-d)}
+  .ptitle{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+  .ptitle h4{font-size:20px;color:var(--navy);font-weight:800}
+  .ptitle span{font-size:10px;color:var(--muted)}
+  .pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .pgrid .pcard .pic{height:150px}
+
+  .detail{padding:30px 40px 50px;background:#fff}
+  .dtop{display:grid;grid-template-columns:1.1fr 1fr;gap:40px}
+  .dgallery{background:linear-gradient(160deg,#f3f6f9,#e7ecf1);border-radius:14px;height:300px;display:grid;place-items:center;position:relative}
+  .dgallery img{max-width:82%;max-height:80%;object-fit:contain}
+  .dgallery .zoom{position:absolute;right:14px;bottom:14px;background:#fff;border:1px solid var(--line);border-radius:7px;padding:5px 10px;font-size:10px;color:var(--muted)}
+  .dthumbs{display:flex;gap:8px;margin-top:10px}
+  .dthumbs div{width:62px;height:48px;background:#eef2f6;border:1px solid var(--line);border-radius:7px;display:grid;place-items:center;overflow:hidden}
+  .dthumbs img{max-width:90%;max-height:90%}
+  .dthumbs div.on{border-color:var(--accent)}
+  .dinfo h4{font-size:24px;color:var(--navy);font-weight:800;letter-spacing:-.5px}
+  .dinfo .code{font-size:10px;color:var(--accent-d);font-weight:800;letter-spacing:1px;margin:5px 0 14px}
+  .dinfo .pts{list-style:none;margin:16px 0}
+  .dinfo .pts li{font-size:11.5px;color:#445263;margin-bottom:9px;padding-left:20px;position:relative}
+  .dinfo .pts li::before{content:"";position:absolute;left:0;top:6px;width:8px;height:8px;border-radius:50%;background:var(--accent)}
+  .dinfo .price{font-size:11px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
+  .dinfo .price b{color:var(--navy)}
+  .dinfo .btn-a{margin-top:16px}
+  .spec{margin-top:34px}
+  .spec h5{font-size:15px;color:var(--navy);font-weight:800;margin-bottom:14px;padding-left:11px;border-left:3px solid var(--accent)}
+  table.spec-t{width:100%;border-collapse:collapse;font-size:11px}
+  table.spec-t td{border:1px solid var(--line);padding:10px 14px}
+  table.spec-t td:first-child{background:var(--bg2);color:var(--muted);width:32%;font-weight:600}
+  .certs{display:flex;gap:12px;margin-top:24px}
+  .cert{width:92px;height:64px;border:1px dashed #c9d3df;border-radius:9px;display:grid;place-items:center;text-align:center;font-size:9px;color:var(--muted);background:#fbfcfd}
+
+  .inner-hero{background:linear-gradient(120deg,var(--navy),#153a68);color:#fff;padding:60px 56px;position:relative;overflow:hidden}
+  .inner-hero h4{font-size:34px;font-weight:800;letter-spacing:-1px}
+  .inner-hero p{font-size:13px;color:#bdcfe2;margin-top:10px;max-width:560px}
+  .inner-body{padding:42px 56px;background:#fff}
+  .imix{display:grid;grid-template-columns:1fr 1fr;gap:38px;align-items:center;margin-bottom:38px}
+  .imix .ph{height:200px;border-radius:12px;background:linear-gradient(135deg,#dfe7f0,#c4d3e2)}
+  .imix:nth-child(even) .ph{background:linear-gradient(135deg,#e9e2d3,#d3c4a5)}
+  .imix h5{font-size:19px;color:var(--navy);font-weight:800;margin-bottom:10px}
+  .imix p{font-size:11.5px;color:var(--muted);line-height:1.8}
+  .theme4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:10px}
+  .theme4 .th{background:var(--bg2);border-radius:12px;padding:20px 16px;text-align:center}
+  .theme4 .th .sun{width:36px;height:36px;border-radius:50%;background:var(--accent-soft);margin:0 auto 12px}
+  .theme4 .th b{font-size:12px;color:var(--navy)}
+  .theme4 .th p{font-size:10px;color:var(--muted);margin-top:6px}
+
+  /* ===== Mobile ===== */
+  .mobwrap{display:flex;gap:34px;justify-content:center;align-items:flex-start;background:#eef2f6;padding:36px;flex-wrap:wrap}
+  .phone{width:280px;border:9px solid var(--navy2);border-radius:34px;overflow:hidden;box-shadow:0 20px 40px rgba(0,0,0,.22);background:#fff}
+  .phone .notch{height:22px;background:var(--navy2);position:relative}
+  .phone .notch::after{content:"";position:absolute;width:78px;height:16px;background:var(--navy2);border-radius:0 0 12px 12px;left:50%;transform:translateX(-50%);top:0}
+  .mnav{height:46px;background:var(--navy);display:flex;align-items:center;justify-content:space-between;padding:0 14px;color:#fff}
+  .mnav b{font-size:11px;letter-spacing:1px}
+  .mnav .burger{display:flex;flex-direction:column;gap:3px}
+  .mnav .burger i{width:15px;height:2px;background:#fff;display:block}
+  .mhero{background:linear-gradient(135deg,var(--navy),#153a68);padding:26px 18px 74px;color:#fff;position:relative;overflow:hidden;text-align:center}
+  .mhero .eyebrow{font-size:8px}
+  .mhero h5{font-size:21px;line-height:1.25;margin:10px 0;font-weight:800}
+  .mhero h5 em{color:var(--accent);font-style:normal}
+  .mhero p{font-size:9.5px;color:#c2d1e3;margin-bottom:14px}
+  .mhero .btn{padding:8px 16px;font-size:10px}
+  .mhero img{width:150px;margin:6px auto -52px;display:block;filter:drop-shadow(0 10px 14px rgba(0,0,0,.4))}
+  .mstats{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);margin:44px 0 0}
+  .mstats div{background:#fff;text-align:center;padding:12px 0}
+  .mstats b{font-size:18px;color:var(--navy);font-weight:800;display:block}
+  .mstats small{font-size:8px;color:var(--muted)}
+  .msec{padding:18px}
+  .msec h6{font-size:13px;color:var(--navy);margin-bottom:10px;font-weight:800}
+  .mcard{border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:10px}
+  .mcard .mp{height:88px;background:linear-gradient(135deg,#eef2f6,#dde5ee);display:grid;place-items:center}
+  .mcard .mp img{max-width:80%;max-height:80%}
+  .mcard .mb{padding:9px 11px}
+  .mcard .mb b{font-size:10.5px;color:var(--navy);display:block}
+  .mcard .mb span{font-size:8.5px;color:var(--muted)}
+
+  .final-note{max-width:1280px;margin:14px auto 60px;padding:26px 30px;background:var(--navy);color:#cdd9e6;border-radius:16px}
+  .final-note h4{color:#fff;font-size:17px;margin-bottom:10px;font-weight:800}
+  .final-note p{font-size:12px;line-height:1.9}
+  .final-note b{color:var(--accent)}
+  .legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:16px;font-size:11px}
+  .legend span{display:inline-flex;align-items:center;gap:7px}
+  .legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+</style>
+</head>
+<body>
+
+<!-- Board header -->
+<div class="board-top">
+  <div class="board-top-in">
+    <div class="board-brand">
+      <div class="mark">S</div>
+      <div><h1>思立德照明独立站 · UI 视觉效果预览</h1><p>依据《正式建设实施方案 V1.1》第五部分 · 视觉设计规范（现代工业极简）</p></div>
+    </div>
+    <nav class="board-jump">
+      <a href="#design">设计系统</a><a href="#home">首页</a><a href="#list">产品列表</a><a href="#detail">产品详情</a><a href="#inner">内页</a><a href="#mobile">移动端</a>
+    </nav>
+  </div>
+</div>
+
+<div class="board-hero">
+  <span class="kicker">VISUAL DESIGN PREVIEW · V1.1</span>
+  <h2>一眼看清整站的样子：<span>深色工业 + 大图 + 克制强调色</span></h2>
+  <p>下面按"设计系统 → 首页 → 产品列表 → 产品详情 → 内页 → 移动端"依次展示整站的 UI 效果。所有产品图均为客户提供的真实渲染图，文字为示意内容，正式建设时可由后台替换。这是用于最终判断的视觉稿，不是已上线站点。</p>
+  <div class="board-meta">
+    <div><b>#0B2545</b>深海军蓝 · 主色<span>头部 / 标题 / 深色区块</span></div>
+    <div><b>#F5A623</b>日光黄 · 强调色<span>按钮 / 关键数据 / 高亮（全站仅此一种）</span></div>
+    <div><b>#F5F7FA</b>浅灰 + 白<span>背景交替，营造留白与层次</span></div>
+    <div><b>Inter / 思源黑体</b>字体<span>标题字重对比明显</span></div>
+  </div>
+</div>
+
+<!-- ============ 1. Design system ============ -->
+<section class="sec" id="design">
+  <div class="sec-head"><span class="no">01</span><h3>设计系统 / Design System</h3><p>全站统一的设计语言，后续所有页面都基于这套规范</p></div>
+  <div class="frame">
+    <div class="chrome"><div class="dots"><i></i><i></i><i></i></div><div class="url">design tokens · 色彩 / 字体 / 按钮 / 图标</div><span class="langtag">规范</span></div>
+    <div class="ds">
+      <div class="ds-row"><div class="ds-lab">主色 / 强调色</div>
+        <div class="swatches">
+          <div class="sw"><div class="c" style="background:#0B2545"></div><div class="t"><b>深海军蓝 #0B2545</b>主色 · 头部 / 标题</div></div>
+          <div class="sw"><div class="c" style="background:#1A2230"></div><div class="t"><b>炭灰 #1A2230</b>深色区块 / 正文</div></div>
+          <div class="sw"><div class="c" style="background:#F5A623"></div><div class="t"><b>日光黄 #F5A623</b>强调色（唯一）</div></div>
+          <div class="sw"><div class="c" style="background:#F5F7FA;border-bottom:1px solid #e3e8ef"></div><div class="t"><b>浅灰 #F5F7FA</b>交替背景</div></div>
+          <div class="sw"><div class="c" style="background:#FFFFFF;border-bottom:1px solid #e3e8ef"></div><div class="t"><b>白 #FFFFFF</b>留白背景</div></div>
+        </div>
+      </div>
+      <div class="ds-row"><div class="ds-lab">字体</div>
+        <div class="ds-type"><div class="t1">照明 · Lighting</div><div class="t2">Solar Street Light</div><div class="t3">正文 Inter / 思源黑体，标题字重对比明显</div></div>
+      </div>
+      <div class="ds-row"><div class="ds-lab">按钮</div>
+        <div class="ds-btns"><button class="btn btn-a">获取报价 →</button><button class="btn btn-outline">探索产品</button><button class="btn" style="background:#1A2230;color:#fff">联系我们</button></div>
+      </div>
+      <div class="ds-row"><div class="ds-lab">图标</div>
+        <div class="ds-icons">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3 6 6 .9-4.5 4.4 1 6.2L12 17l-5.5 3.5 1-6.2L3 8.9 9 8z"/></svg>
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="frame-note"><span>图标统一线性风格，不混用；动效为克制的滚动淡入与悬停反馈，不干扰阅读。</span><span class="pill">来源：方案 5.1 / 5.2</span></div>
+</section>
+
+<!-- ============ 2. Homepage ============ -->
+<section class="sec" id="home">
+  <div class="sec-head"><span class="no">02</span><h3>首页 / Homepage</h3><p>全屏主视觉 → 数字成果 → 产品系列 → 方案场景 → FAQ 常见问题 → 工厂实力 → 新闻 → 询盘</p></div>
+  <div class="frame">
+    <div class="chrome"><div class="dots"><i></i><i></i><i></i></div><div class="url">https://www.soleadlux.com/</div><span class="langtag">EN / 中</span></div>
+    <div class="site">
+      <!-- nav -->
+      <div class="nav">
+        <div class="logo"><span class="sun"></span><div><b>SOLEADLUX</b><small>思立德照明</small></div></div>
+        <div class="navlinks">
+          <a href="#" class="on">HOME</a><a href="#">PRODUCTS</a><a href="#">SOLUTIONS</a><a href="#">PROJECTS</a><a href="#">ABOUT</a><a href="#">NEWS</a><a href="#">CONTACT</a>
+          <div class="langsw"><span class="on">EN</span><span>中</span></div>
+          <button class="btn btn-a" style="padding:8px 14px">Get a Quote</button>
+        </div>
+      </div>
+      <!-- hero -->
+      <div class="hero">
+        <div class="hero-cap">SOLAR · INDUSTRIAL · OUTDOOR LIGHTING</div>
+        <div class="hero-in">
+          <div class="eyebrow">Solar Lighting Solutions</div>
+          <h1>为全球工程而生的<br><em>太阳能照明</em>方案</h1>
+          <div class="lead">上市公司资深技术团队联合创立，深耕户外、工业与太阳能照明领域，以产品实力与百余项政企工程，服务全球采购与工程客户。</div>
+          <div class="hero-cta"><button class="btn btn-a">探索产品 →</button><button class="btn btn-ghost">获取报价</button></div>
+        </div>
+        <div class="hero-art"><img src="web/sa02-split.png" alt=""></div>
+      </div>
+      <!-- stats -->
+      <div class="stats">
+        <div class="stat"><b>100<i>+</i></b><p>政企照明工程</p></div>
+        <div class="stat"><b>15<i>年</i></b><p>技术团队积累</p></div>
+        <div class="stat"><b>60<i>+</i></b><p>出口国家地区</p></div>
+        <div class="stat"><b>3<i>项</i></b><p>外观设计专利</p></div>
+      </div>
+      <!-- products -->
+      <div class="block">
+        <div class="bhead"><div><div class="k">PRODUCT SERIES</div><h4>产品系列</h4></div><div class="more">太阳能路灯为主力系列 · <b>查看全部 →</b></div></div>
+        <div class="grid3">
+          <div class="pcard"><div class="pic"><span class="tag">一体式</span><img src="web/sa01.png" alt=""></div><div class="body"><div class="model">SA01 SERIES</div><h5>一体式太阳能路灯</h5><p>灯杆电池一体化设计，安装简便，适用于市政道路与园区照明。</p><div class="lnk">查看产品 <span>→</span></div></div></div>
+          <div class="pcard"><div class="pic"><span class="tag">分体式</span><img src="web/sa02-split.png" alt=""></div><div class="body"><div class="model">SA02 SERIES</div><h5>分体式太阳能路灯</h5><p>大功率配置，120W–450W 多种功率可选，适配主干道照明。</p><div class="lnk">查看产品 <span>→</span></div></div></div>
+          <div class="pcard"><div class="pic"><span class="tag">投光/灯具</span><img src="web/sa08-40.png" alt=""></div><div class="body"><div class="model">SA08 SERIES</div><h5>LED 投光灯具</h5><p>40W–150W 多功率，聚焦户外与工业场景的高效照明需求。</p><div class="lnk">查看产品 <span>→</span></div></div></div>
+        </div>
+      </div>
+      <!-- solutions -->
+      <div class="block dark">
+        <div class="bhead"><div><div class="k">SOLUTIONS</div><h4>技术方案</h4></div><div class="more">四类技术方案 · 覆盖典型应用场景</div></div>
+        <div class="solgrid">
+          <div class="sol"><div class="ico"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div><h6>市电照明方案</h6><p>面向市政与园区的常规电网照明系统配置与选型。</p></div>
+          <div class="sol"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></div><h6>物联网方案</h6><p>远程监控与智能控制，实现照明系统的数字化管理。</p></div>
+          <div class="sol"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></div><h6>太阳能离网方案</h6><p>光伏转换 + 储能，为无电网地区提供独立照明。</p></div>
+          <div class="sol"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 21V9M12 9C7 9 5 5 8 3c3-1 4 3 4 6M12 9c5 0 7-4 4-6-3-1-4 3-4 6"/></svg></div><h6>庭院照明方案</h6><p>庭院灯、壁灯等景观照明的成套配置方案。</p></div>
+        </div>
+      </div>
+      <!-- faq -->
+      <div class="block gray">
+        <div class="bhead"><div><div class="k">FAQ</div><h4>常见问题</h4></div><div class="more">首页展示 + 独立区块 · 后台可维护</div></div>
+        <div class="faqgrid">
+          <details class="faq" open><summary><span class="qno">Q1</span>你们是工厂还是贸易公司？可以参观吗？</summary><p>我们是自有工厂，位于广东江门，拥有完整生产线与检测设备，欢迎客户预约到厂参观考察。</p></details>
+          <details class="faq"><summary><span class="qno">Q2</span>太阳能路灯的质保期是多久？</summary><p>整灯质保 5 年，电池与太阳能板按核心部件单独质保，具体条款以合同约定为准。</p></details>
+          <details class="faq"><summary><span class="qno">Q3</span>可以定制功率、外观和 LOGO 吗？</summary><p>可以。120W–450W 多种功率可选，支持外观、颜色与品牌标识定制，最小起订量视型号而定。</p></details>
+          <details class="faq"><summary><span class="qno">Q4</span>阴雨天能正常照明吗？续航多久？</summary><p>采用磷酸铁锂电池与智能光控，满电状态下可支持多个阴雨天连续照明，具体配置按项目所在地日照条件设计。</p></details>
+          <details class="faq"><summary><span class="qno">Q5</span>产品有哪些认证和专利？</summary><p>产品可配套 CE、RoHS 等认证文件（以实际持有为准），并已取得 3 项外观设计专利，相关资料可在下载中心查阅。</p></details>
+          <details class="faq"><summary><span class="qno">Q6</span>交期和付款方式是怎样的？</summary><p>常规型号 15–25 天交货，支持 T/T、L/C 等国际贸易付款方式，大货前可先发样品。</p></details>
+          <details class="faq"><summary><span class="qno">Q7</span>最小起订量（MOQ）是多少？</summary><p>常规型号小批量即可起订，具体数量按型号与定制要求确定，样品单也欢迎咨询。</p></details>
+          <details class="faq"><summary><span class="qno">Q8</span>如何获取报价和产品参数？</summary><p>点击页面"获取报价"填写需求，或发邮件 / WhatsApp 联系，我们会在 24 小时内回复选型建议与正式报价。</p></details>
+        </div>
+      </div>
+      <!-- factory -->
+      <div class="factory" style="background-image:url('web/factory.jpg')">
+        <div class="factory-in"><div class="k" style="color:var(--accent);font-size:10px;letter-spacing:2.5px;font-weight:800">OUR STRENGTH</div><h4>工厂实力与品质管控</h4><p>自有园区与生产线，从光伏转换到智能控制的核心技术积累，为每一项工程提供稳定交付与品质保障。</p><button class="btn btn-a">了解我们 →</button></div>
+      </div>
+      <!-- news -->
+      <div class="block gray">
+        <div class="bhead"><div><div class="k">LATEST NEWS</div><h4>公司新闻</h4></div><div class="more"><b>查看全部 →</b></div></div>
+        <div class="newsgrid">
+          <div class="news"><div class="np"></div><div class="nb"><div class="dt">2026 · 12 · 15</div><h6>思立德三项外观设计专利获授权，原创设计能力再获认可</h6></div></div>
+          <div class="news"><div class="np"></div><div class="nb"><div class="dt">2026 · 11 · 08</div><h6>太阳能路灯系列产品亮相海外照明展会，获多国客户关注</h6></div></div>
+          <div class="news"><div class="np"></div><div class="nb"><div class="dt">2026 · 10 · 22</div><h6>百余项政企照明工程落地，覆盖市政道路与工业园区</h6></div></div>
+        </div>
+      </div>
+      <!-- inquiry -->
+      <div class="block">
+        <div class="inq">
+          <div><div class="k" style="font-size:10px;letter-spacing:2.5px;color:var(--accent-d);font-weight:800">GET A QUOTE</div><h4>告诉我们您的需求</h4><p>留下项目信息，我们的团队将在第一时间与您联系，提供产品选型与报价。</p><p style="color:var(--navy);font-weight:700">📧 sales@soleadlux.com &nbsp; · &nbsp; WhatsApp +86 xxx</p></div>
+          <div class="form">
+            <div class="field"><label>姓名 Name</label><input placeholder="您的姓名"></div>
+            <div class="field"><label>邮箱 Email</label><input placeholder="name@company.com"></div>
+            <div class="field"><label>国家 / 地区</label><select><option>请选择</option><option>东南亚</option><option>欧洲</option><option>中东</option></select></div>
+            <div class="field"><label>意向产品</label><select><option>太阳能路灯</option><option>投光灯具</option><option>其他</option></select></div>
+            <div class="field full"><label>需求描述 Message</label><textarea placeholder="项目规模、数量、目标市场等"></textarea></div>
+            <div class="full"><button class="btn btn-a">提交询盘 →</button></div>
+          </div>
+        </div>
+      </div>
+      <!-- footer -->
+      <div class="foot">
+        <div class="foot-top">
+          <div><div class="logo" style="margin-bottom:12px"><span class="sun"></span><b>SOLEADLUX</b></div><p>江门市思立德照明科技有限公司<br>面向国际市场的太阳能与工业照明品牌。</p></div>
+          <div><h6>产品</h6><a href="#">太阳能路灯</a><a href="#">投光灯具</a><a href="#">庭院灯</a><a href="#">工矿灯</a></div>
+          <div><h6>公司</h6><a href="#">关于我们</a><a href="#">技术方案</a><a href="#">项目案例</a><a href="#">专利认证</a></div>
+          <div><h6>联系</h6><p>邮箱：sales@soleadlux.com<br>WhatsApp：+86 xxx<br>地址：广东 · 江门</p></div>
+        </div>
+        <div class="foot-bot"><span>© 2026 SOLEADLUX. All rights reserved.</span><span>Privacy Policy · Terms · Sitemap</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="frame-note"><span>首页为全站重点：主视觉大图 + 价值主张 + 询盘按钮，向下依次为数字成果条、产品系列、方案场景、FAQ 常见问题、工厂实力、新闻、询盘表单。</span><span class="pill">来源：方案 5.3 首页 / 3.1 FAQ</span></div>
+</section>
+
+<!-- ============ 3. Product list ============ -->
+<section class="sec" id="list">
+  <div class="sec-head"><span class="no">03</span><h3>产品列表页 / Product Listing</h3><p>左侧分类筛选，右侧产品卡片网格</p></div>
+  <div class="frame">
+    <div class="chrome"><div class="dots"><i></i><i></i><i></i></div><div class="url">https://www.soleadlux.com/products/solar-street-light/</div><span class="langtag">EN / 中</span></div>
+    <div class="site">
+      <div class="nav"><div class="logo"><span class="sun"></span><div><b>SOLEADLUX</b><small>思立德照明</small></div></div><div class="navlinks"><a href="#">HOME</a><a href="#" class="on">PRODUCTS</a><a href="#">SOLUTIONS</a><a href="#">PROJECTS</a><a href="#">ABOUT</a><a href="#">NEWS</a><a href="#">CONTACT</a><div class="langsw"><span class="on">EN</span><span>中</span></div></div></div>
+      <div class="crumb">首页 &nbsp;/&nbsp; 产品介绍 &nbsp;/&nbsp; <b>户外照明 &gt; 路灯 &gt; 太阳能路灯</b></div>
+      <div class="plist">
+        <aside class="filter">
+          <h6>产品分类</h6>
+          <div class="cat">全部产品</div>
+          <div class="cat on">户外照明</div>
+          <div class="cat sub on">├ 路灯</div>
+          <div class="cat sub">├ 庭院灯</div>
+          <div class="cat sub">└ 投光灯</div>
+          <div class="cat">工业照明</div>
+          <div class="cat sub">├ 轨道线条灯</div>
+          <div class="cat sub">└ UFO 工矿灯</div>
+          <div class="cat">室内照明</div>
+          <div class="cat sub">├ 应急灯具</div>
+          <div class="cat sub">└ 球泡</div>
+        </aside>
+        <div>
+          <div class="ptitle"><h4>太阳能路灯</h4><span>共 4 个型号 · 后台可维护的三级分类</span></div>
+          <div class="pgrid">
+            <div class="pcard"><div class="pic"><img src="web/sa01.png" alt=""></div><div class="body"><div class="model">SA01</div><h5>一体式太阳能路灯</h5><p>灯杆电池一体化，安装便捷。</p></div></div>
+            <div class="pcard"><div class="pic"><img src="web/sa02-split.png" alt=""></div><div class="body"><div class="model">SA02</div><h5>分体式太阳能路灯</h5><p>大功率，多功率可选。</p></div></div>
+            <div class="pcard"><div class="pic"><img src="web/sa02-120.png" alt=""></div><div class="body"><div class="model">SA02-M 120W</div><h5>分体式路灯 120W</h5><p>适用于县乡道路与园区。</p></div></div>
+            <div class="pcard"><div class="pic"><img src="web/sa02-160.png" alt=""></div><div class="body"><div class="model">SA02-M 160W</div><h5>分体式路灯 160W</h5><p>高亮度，长续航配置。</p></div></div>
+            <div class="pcard"><div class="pic"><img src="web/sa08-40.png" alt=""></div><div class="body"><div class="model">SA08</div><h5>LED 投光灯具</h5><p>品类待客户确认。</p></div></div>
+            <div class="pcard" style="border-style:dashed;background:#fbfcfd"><div class="pic" style="background:transparent"><div style="text-align:center;color:#aab6c4;font-size:11px;line-height:1.8">＋<br>待补素材<br><span style="font-size:9px">后台标注 · 结构已就位</span></div></div><div class="body"><div class="model" style="color:#9aa6b5">PLACEHOLDER</div><h5 style="color:#7c8a9a">市电路灯</h5><p>有图有参数后直接替换，不改结构。</p></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="frame-note"><span>暂无真实素材的栏目使用统一占位卡片并在后台标注"待补素材"，不虚构产品——确保"栏目齐全可演示"。</span><span class="pill">来源：方案 1.3 / 5.3 列表页</span></div>
+</section>
+
+<!-- ============ 4. Product detail ============ -->
+<section class="sec" id="detail">
+  <div class="sec-head"><span class="no">04</span><h3>产品详情页 / Product Detail</h3><p>大图 + 规格参数表 + 卖点清单 + 认证标识 + 询盘按钮，信息密度高但分区清晰</p></div>
+  <div class="frame">
+    <div class="chrome"><div class="dots"><i></i><i></i><i></i></div><div class="url">https://www.soleadlux.com/product/sa02-160w/</div><span class="langtag">EN / 中</span></div>
+    <div class="site">
+      <div class="nav"><div class="logo"><span class="sun"></span><div><b>SOLEADLUX</b><small>思立德照明</small></div></div><div class="navlinks"><a href="#">HOME</a><a href="#" class="on">PRODUCTS</a><a href="#">SOLUTIONS</a><a href="#">PROJECTS</a><a href="#">ABOUT</a><a href="#">NEWS</a><a href="#">CONTACT</a><div class="langsw"><span class="on">EN</span><span>中</span></div></div></div>
+      <div class="crumb">首页 / 太阳能路灯 / <b>SA02-M 160W 分体式太阳能路灯</b></div>
+      <div class="detail">
+        <div class="dtop">
+          <div><div class="dgallery"><img src="web/sa02-160.png" alt=""><span class="zoom">⌕ 放大查看</span></div><div class="dthumbs"><div class="on"><img src="web/sa02-160.png" alt=""></div><div><img src="web/sa02-120.png" alt=""></div><div><img src="web/sa01.png" alt=""></div><div><img src="web/sa08-40.png" alt=""></div></div></div>
+          <div class="dinfo">
+            <div class="code">SA02-M 160W · 太阳能路灯</div>
+            <h4>分体式太阳能路灯 160W</h4>
+            <ul class="pts">
+              <li>高效单晶硅太阳能板，光伏转换效率高</li>
+              <li>大容量磷酸铁锂电池，阴雨天续航稳定</li>
+              <li>智能光控 + 时控，自动调节亮度</li>
+              <li>IP65 防护等级，适应户外恶劣环境</li>
+            </ul>
+            <div class="price">应用场景：市政道路 · 乡镇道路 · 工业园区 &nbsp; | &nbsp; 质保：<b>5 年</b></div>
+            <button class="btn btn-a">获取报价 →</button> <button class="btn btn-outline" style="margin-left:8px">下载资料</button>
+          </div>
+        </div>
+        <div class="spec">
+          <h5>规格参数 Specifications</h5>
+          <table class="spec-t">
+            <tr><td>额定功率</td><td>160W</td><td>太阳能板</td><td>单晶硅 高效板</td></tr>
+            <tr><td>光通量</td><td>≥ 24000 lm</td><td>电池容量</td><td>磷酸铁锂 大容量</td></tr>
+            <tr><td>防护等级</td><td>IP65</td><td>工作温度</td><td>-20℃ ~ 60℃</td></tr>
+            <tr><td>材质</td><td>压铸铝 + 钢化玻璃</td><td>质保年限</td><td>5 年</td></tr>
+          </table>
+          <h5 style="margin-top:26px">相关认证 Certifications</h5>
+          <div class="certs"><div class="cert">外观专利证书</div><div class="cert">CE（待补）</div><div class="cert">RoHS（待补）</div><div class="cert">ISO9001（待补）</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="frame-note"><span>每个产品页都带清晰询盘入口；规格参数、认证、资料下载均为后台字段，客户可随时更新。</span><span class="pill">来源：方案 3.2 / 5.3 详情页</span></div>
+</section>
+
+<!-- ============ 5. Inner page ============ -->
+<section class="sec" id="inner">
+  <div class="sec-head"><span class="no">05</span><h3>内页版式 / About · Case · News</h3><p>统一内页版式，图文混排，避免大段纯文字</p></div>
+  <div class="frame">
+    <div class="chrome"><div class="dots"><i></i><i></i><i></i></div><div class="url">https://www.soleadlux.com/about/</div><span class="langtag">EN / 中</span></div>
+    <div class="site">
+      <div class="nav"><div class="logo"><span class="sun"></span><div><b>SOLEADLUX</b><small>思立德照明</small></div></div><div class="navlinks"><a href="#">HOME</a><a href="#">PRODUCTS</a><a href="#">SOLUTIONS</a><a href="#">PROJECTS</a><a href="#" class="on">ABOUT</a><a href="#">NEWS</a><a href="#">CONTACT</a><div class="langsw"><span class="on">EN</span><span>中</span></div></div></div>
+      <div class="inner-hero"><div class="k" style="color:var(--accent);font-size:10px;letter-spacing:2.5px;font-weight:800">ABOUT US</div><h4>关于思立德</h4><p>由上市公司资深技术团队联合创立，专注户外、工业、太阳能照明，掌握光伏转换与智能控制核心技术。</p></div>
+      <div class="inner-body">
+        <div class="imix"><div class="ph"></div><div><h5>技术驱动的品牌实力</h5><p>百余项政企照明工程落地经验，让思立德在太阳能照明方向形成突出优势。我们从光伏转换到智能控制构建完整技术链条，为全球工程采购方、经销商与政企客户提供可靠的产品与方案。</p></div></div>
+        <div class="imix"><div><h5>四大细分主题</h5><p>页面按研发实力、品质管控、绿色智造、全球服务四个主题组织，名称可随时在后台替换。</p></div><div class="ph"></div></div>
+        <div class="theme4">
+          <div class="th"><div class="sun"></div><b>研发实力</b><p>核心技术自主掌握</p></div>
+          <div class="th"><div class="sun"></div><b>品质管控</b><p>全流程质量检测</p></div>
+          <div class="th"><div class="sun"></div><b>绿色智造</b><p>太阳能清洁能源</p></div>
+          <div class="th"><div class="sun"></div><b>全球服务</b><p>覆盖 60+ 国家</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="frame-note"><span>关于我们 / 案例 / 新闻共用统一内页模板，换内容不动版式；案例与新闻页结构已搭好，待客户素材到位后填充。</span><span class="pill">来源：方案 5.3 内页 / 3.1</span></div>
+</section>
+
+<!-- ============ 6. Mobile ============ -->
+<section class="sec" id="mobile">
+  <div class="sec-head"><span class="no">06</span><h3>移动端 / Mobile</h3><p>全站响应式：导航折叠、图片自适应、表单可正常填写提交</p></div>
+  <div class="frame">
+    <div class="chrome"><div class="dots"><i></i><i></i><i></i></div><div class="url">www.soleadlux.com · 手机视图</div><span class="langtag">375 × 812</span></div>
+    <div class="mobwrap">
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="mnav"><b>SOLEADLUX</b><div class="burger"><i></i><i></i><i></i></div></div>
+        <div class="mhero">
+          <div class="eyebrow">Solar Lighting Solutions</div>
+          <h5>为全球工程而生的<br><em>太阳能照明</em>方案</h5>
+          <p>上市公司技术团队 · 百余项政企工程</p>
+          <button class="btn btn-a">获取报价 →</button>
+          <img src="web/sa02-split.png" alt="">
+        </div>
+        <div class="mstats"><div><b>100+</b><small>政企工程</small></div><div><b>60+</b><small>出口国家</small></div><div><b>15年</b><small>技术积累</small></div><div><b>3项</b><small>外观专利</small></div></div>
+        <div class="msec"><h6>产品系列</h6>
+          <div class="mcard"><div class="mp"><img src="web/sa01.png" alt=""></div><div class="mb"><b>SA01 一体式太阳能路灯</b><span>灯杆电池一体化，安装简便</span></div></div>
+          <div class="mcard"><div class="mp"><img src="web/sa08-40.png" alt=""></div><div class="mb"><b>SA08 LED 投光灯具</b><span>40W–150W 多功率可选</span></div></div>
+        </div>
+      </div>
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="mnav"><b>SOLEADLUX</b><div class="burger"><i></i><i></i><i></i></div></div>
+        <div class="msec" style="padding-top:22px"><h6>产品详情 · SA02-M 160W</h6>
+          <div class="mcard"><div class="mp" style="height:150px"><img src="web/sa02-160.png" alt=""></div></div>
+          <div style="font-size:10px;color:var(--navy);font-weight:800;margin-bottom:8px">分体式太阳能路灯 160W</div>
+          <div style="font-size:9px;color:var(--muted);line-height:1.8;margin-bottom:10px">• 高效单晶硅太阳能板<br>• 磷酸铁锂大容量电池<br>• 智能光控 + 时控<br>• IP65 防护等级</div>
+          <button class="btn btn-a" style="width:100%;justify-content:center;font-size:10px;padding:9px">获取报价 →</button>
+          <h6 style="margin-top:18px">规格参数</h6>
+          <div style="font-size:9px;border:1px solid var(--line);border-radius:8px;overflow:hidden">
+            <div style="display:flex;padding:7px 9px;border-bottom:1px solid var(--line)"><span style="width:45%;color:var(--muted)">额定功率</span><b style="color:var(--navy)">160W</b></div>
+            <div style="display:flex;padding:7px 9px;border-bottom:1px solid var(--line)"><span style="width:45%;color:var(--muted)">防护等级</span><b style="color:var(--navy)">IP65</b></div>
+            <div style="display:flex;padding:7px 9px"><span style="width:45%;color:var(--muted)">质保</span><b style="color:var(--navy)">5 年</b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="frame-note"><span>国际买家大量使用手机浏览，移动端体验与桌面端同等重要：导航折叠、图片自适应、表单可正常提交。</span><span class="pill">来源：方案 5.4 移动端</span></div>
+</section>
+
+<!-- Final note -->
+<div class="final-note">
+  <h4>看图要点 · 供最终判断</h4>
+  <p>整站遵循方案第五部分"<b>现代工业极简</b>"基调：<b>深色主调 + 大量留白 + 克制强调色 + 大图主导</b>，不花哨，让产品与工程实力自己说话。强调色全站只用 <b>日光黄 #F5A623</b> 一种（也可用科技青绿 #00A99D 替换，二选一）；产品图为真实渲染图，暂无素材栏目以占位卡片呈现，正式建设时由后台替换。</p>
+  <div class="legend">
+    <span><i style="background:#0B2545"></i>主色 深海军蓝</span>
+    <span><i style="background:#F5A623"></i>强调色 日光黄</span>
+    <span><i style="background:#F5F7FA"></i>背景 浅灰</span>
+    <span style="color:#93a6bd">示意内容均为占位，可后台修改</span>
+  </div>
+</div>
+
+</body>
+</html>
